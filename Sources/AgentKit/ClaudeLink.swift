@@ -19,7 +19,7 @@ public struct FolderGrant {
             panel.canChooseDirectories = true
             panel.canChooseFiles = false
             panel.directoryURL = folder
-            panel.prompt = "Autoriser"
+            panel.prompt = String(localized: "Autoriser")
             return panel.runModal() == .OK ? panel.url : nil
         },
         remember: { url in
