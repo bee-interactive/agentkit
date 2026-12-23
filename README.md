@@ -1,28 +1,28 @@
 # AgentKit
 
-Ce qui permet à un assistant (Claude, Claude Code, Codex) d'utiliser une app macOS par MCP. Utilisé par Documents.
+Lets an assistant (Claude, Claude Code, Codex) use a macOS app over MCP. Used by [Documents](https://github.com/bee-interactive/documents). The messages shown to users and assistants are in French.
 
-## Fonctionnement
+## How it works
 
-L'exécutable de l'app, lancé avec `mcp`, parle MCP sur l'entrée et la sortie standard. Il transmet chaque appel à l'app par un socket Unix placé dans son conteneur, et l'ouvre en arrière-plan si elle est fermée.
+The app's executable, launched with `mcp`, speaks MCP over standard input and output. It forwards each call to the app through a Unix socket in its container, and opens the app in the background if it is closed.
 
-| Fichier | Rôle |
+| File | Role |
 | --- | --- |
-| `AgentTool` | Ce qu'une app décrit : son nom, son mode d'emploi, ses outils |
-| `AgentArguments` | Lecture et vérification des paramètres |
-| `MCPServer` | Protocole : `2026-07-28`, et les versions à poignée de main depuis `2024-11-05` |
-| `AgentSocket` | Liaison entre le processus `mcp` et l'app |
-| `AgentProcess` | Le mode `mcp` de l'exécutable |
-| `ClaudeLink` | Branchement dans Claude Desktop, après autorisation de son dossier |
-| `AgentCommand` | Commandes pour Claude Code et Codex |
+| `AgentTool` | What an app describes: its name, its instructions, its tools |
+| `AgentArguments` | Reads and checks arguments |
+| `MCPServer` | Protocol: `2026-07-28`, and the handshake versions since `2024-11-05` |
+| `AgentSocket` | Link between the `mcp` process and the app |
+| `AgentProcess` | The executable's `mcp` mode |
+| `ClaudeLink` | Connects to Claude Desktop, once its folder has been authorized |
+| `AgentCommand` | Commands for Claude Code and Codex |
 
-## Utilisation
+## Usage
 
 ```swift
 .package(url: "https://github.com/bee-interactive/agentkit", from: "0.1.0")
 ```
 
-L'app a besoin de l'autorisation `com.apple.security.files.bookmarks.app-scope`.
+The app needs the `com.apple.security.files.bookmarks.app-scope` entitlement.
 
 ```swift
 @main
@@ -39,6 +39,6 @@ enum Launcher {
 swift test
 ```
 
-## Licence
+## License
 
 [MIT](LICENSE)
