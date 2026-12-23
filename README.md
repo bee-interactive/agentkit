@@ -18,7 +18,11 @@ L'exécutable de l'app, lancé avec `mcp`, parle MCP sur l'entrée et la sortie 
 
 ## Utilisation
 
-Le paquet se place à côté des apps et se référence par chemin (`../AgentKit`). L'app a besoin de l'autorisation `com.apple.security.files.bookmarks.app-scope`.
+```swift
+.package(url: "https://github.com/bee-interactive/agentkit", from: "0.1.0")
+```
+
+L'app a besoin de l'autorisation `com.apple.security.files.bookmarks.app-scope`.
 
 ```swift
 @main
@@ -34,3 +38,7 @@ enum Launcher {
 ```sh
 swift test
 ```
+
+## Licence
+
+[MIT](LICENSE)
