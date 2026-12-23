@@ -22,6 +22,7 @@ public enum AgentProcess {
     public static func openApp(at bundle: URL) {
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.activates = false
+        configuration.promptsUserIfNeeded = false
         let opened = DispatchSemaphore(value: 0)
         NSWorkspace.shared.openApplication(at: bundle, configuration: configuration) { _, _ in
             opened.signal()
