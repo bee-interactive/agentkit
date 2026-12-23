@@ -19,7 +19,7 @@ The app's executable, launched with `mcp`, speaks MCP over standard input and ou
 ## Usage
 
 ```swift
-.package(url: "https://github.com/bee-interactive/agentkit", from: "0.1.0")
+.package(url: "https://github.com/bee-interactive/agentkit", from: "0.1.1")
 ```
 
 The app needs the `com.apple.security.files.bookmarks.app-scope` entitlement.
